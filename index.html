@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dr. Jayanta Bhattacharya — Agricultural Research Scientist working on agronomy, agrivoltaics, solar irrigation and water management.">
+  <meta name="theme-color" content="#123b35">
+  <title>Dr. Jayanta Bhattacharya | Agricultural Research Scientist</title>
+  <style>
+    :root {
+      --ink: #172b28;
+      --muted: #5b6c67;
+      --green: #164b40;
+      --green-2: #246b58;
+      --lime: #c6dc91;
+      --paper: #f5f7f2;
+      --white: #fff;
+      --line: #dce5dc;
+      --shadow: 0 18px 50px rgba(20, 55, 45, .10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20; background: rgba(245,247,242,.92);
+      backdrop-filter: blur(12px); border-bottom: 1px solid rgba(220,229,220,.8);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; text-decoration: none; letter-spacing: -.03em; color: var(--green); }
+    .brand span { color: var(--green-2); }
+    nav { display: flex; flex-wrap: wrap; gap: 22px; }
+    nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 650; }
+    nav a:hover { color: var(--green-2); }
+    .hero { padding: 92px 0 76px; background:
+      radial-gradient(circle at 85% 15%, rgba(198,220,145,.25), transparent 28%),
+      linear-gradient(135deg, #edf3e9 0%, #f8f9f5 55%, #e5efe5 100%); }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 60px; align-items: center; }
+    .eyebrow { color: var(--green-2); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; }
+    h1 { margin: 14px 0 18px; font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.04; letter-spacing: -.055em; color: var(--green); }
+    .hero p { max-width: 700px; color: #4d625b; font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 999px; font-weight: 750; text-decoration: none; border: 1px solid var(--green); }
+    .btn.primary { background: var(--green); color: white; }
+    .btn.secondary { color: var(--green); background: transparent; }
+    .profile-card { background: white; padding: 28px; border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow); }
+    .avatar { width: 100%; aspect-ratio: 1 / 1; border-radius: 20px; display: grid; place-items: center; color: var(--green); font-size: 4rem; font-weight: 850; background: linear-gradient(145deg, #dce9d4, #f2f5e9); border: 1px solid #d3e1d0; }
+    .profile-card h2 { margin: 20px 0 4px; font-size: 1.2rem; }
+    .profile-card p { margin: 0; font-size: .94rem; }
+    .profile-note { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+    section { padding: 82px 0; }
+    .section-head { max-width: 720px; margin-bottom: 34px; }
+    .section-head h2 { margin: 8px 0 10px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.04em; color: var(--green); }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: start; }
+    .about-copy p { margin-top: 0; color: #4d625b; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fact, .card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .fact strong { display: block; color: var(--green); font-size: 1.35rem; }
+    .fact span { color: var(--muted); font-size: .9rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card .number { color: var(--green-2); font-weight: 850; font-size: .78rem; letter-spacing: .12em; }
+    .card h3 { color: var(--green); margin: 10px 0 8px; font-size: 1.15rem; }
+    .card p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .soft { background: #edf2eb; }
+    .project-list { display: grid; gap: 14px; }
+    .project { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+    .project-tag { color: var(--green-2); font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }
+    .project h3 { margin: 5px 0 7px; color: var(--green); }
+    .project p { margin: 0; color: var(--muted); }
+    .publication-note { background: white; border: 1px dashed #b7cbb8; padding: 24px; border-radius: var(--radius); color: var(--muted); }
+    .contact-box { background: var(--green); color: white; padding: 42px; border-radius: 28px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .contact-box h2 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.1; }
+    .contact-box p { color: #d8e8dd; margin: 0; }
+    .contact-box .btn { border-color: white; color: var(--green); background: white; white-space: nowrap; }
+    footer { padding: 28px 0; color: var(--muted); font-size: .88rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .profile-card { max-width: 360px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      nav { gap: 12px; }
+      nav a { font-size: .82rem; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .nav { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 8px; }
+      nav { padding-bottom: 4px; }
+      .hero { padding: 60px 0; }
+      section { padding: 60px 0; }
+      .cards, .facts { grid-template-columns: 1fr; }
+      .project { grid-template-columns: 1fr; gap: 8px; }
+      .contact-box { padding: 28px; align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">Dr. Jayanta <span>Bhattacharya</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a>
+        <a href="#publications">Publications</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Agricultural Research · Sustainable Energy · Climate Resilience</div>
+          <h1>Research for a more productive and sustainable food system.</h1>
+          <p>I am Dr. Jayanta Bhattacharya, an agricultural researcher with a PhD in Agronomy. My professional interests include agrivoltaics, solar irrigation, crop and water management, and climate-smart agriculture.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#research">Explore my research</a>
+            <a class="btn secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <!-- Replace the initials below with your professional photograph if desired. -->
+          <div class="avatar" aria-label="Profile photo placeholder">JB</div>
+          <h2>Dr. Jayanta Bhattacharya</h2>
+          <p>Agricultural Research Scientist</p>
+          <div class="profile-note">PhD in Agronomy · Research and Development · Bangladesh</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">About me</div>
+          <h2>Connecting agricultural science with practical solutions.</h2>
+          <p>A professional profile highlighting research experience, collaborations and work addressing agriculture, water and energy challenges.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>I hold a PhD in Agronomy, completed in 2018, and work in the research and development sector. My work focuses on the intersection of agricultural production, water management and renewable energy, including the potential of agrivoltaic systems to support resilient farming systems.</p>
+            <p>This website is my professional space to share research interests, selected projects, publications, conference contributions and opportunities for collaboration.</p>
+            <p><strong>Professional note:</strong> Please update this introduction with your exact current job title, organisation, employment dates and a concise summary of your responsibilities before publishing.</p>
+          </div>
+          <div class="facts">
+            <div class="fact"><strong>PhD</strong><span>Agronomy · 2018</span></div>
+            <div class="fact"><strong>10+ years</strong><span>Agriculture and research experience</span></div>
+            <div class="fact"><strong>Research</strong><span>Development sector</span></div>
+            <div class="fact"><strong>Focus</strong><span>Agri-PV, solar irrigation and water</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="research">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Research interests</div>
+          <h2>Areas I am working on and exploring.</h2>
+          <p>Research themes at the intersection of agronomy, water, renewable energy and climate resilience.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="number">01 / AGRIVOLTAICS</div><h3>Agrivoltaics (Agri-PV)</h3><p>Exploring the integration of solar photovoltaic systems and agricultural production, including crop performance, land-use efficiency and farmer-oriented applications.</p></article>
+          <article class="card"><div class="number">02 / SOLAR ENERGY</div><h3>Solar Irrigation</h3><p>Research and implementation interests in solar-powered irrigation, sustainable pumping and energy access for agriculture.</p></article>
+          <article class="card"><div class="number">03 / WATER</div><h3>Water Management</h3><p>Improving agricultural water productivity through efficient irrigation, field-level water management and appropriate technologies.</p></article>
+          <article class="card"><div class="number">04 / AGRONOMY</div><h3>Crop Production Systems</h3><p>Agronomic practices and farming systems that support productive, resource-efficient and resilient agriculture.</p></article>
+          <article class="card"><div class="number">05 / CLIMATE</div><h3>Climate-Smart Agriculture</h3><p>Evidence-based approaches to strengthen adaptation, sustainability and the environmental performance of agriculture.</p></article>
+          <article class="card"><div class="number">06 / MRV</div><h3>GHG Measurement and MRV</h3><p>Interest in greenhouse-gas assessment, monitoring, reporting and verification for agricultural interventions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Selected work</div>
+          <h2>Projects and professional contributions.</h2>
+          <p>Add project summaries that explain the challenge, your role, partners and outcomes. The entries below are starting points to personalise.</p>
+        </div>
+        <div class="project-list">
+          <article class="project"><div class="project-tag">Project area 01</div><div><h3>Solar irrigation and agrivoltaics</h3><p>Work related to solar irrigation and Agri-PV assessment, stakeholder engagement and the development of evidence to support sustainable agricultural energy solutions. Add your project title, dates, role and verified outputs.</p></div></article>
+          <article class="project"><div class="project-tag">Project area 02</div><div><h3>Agricultural water management</h3><p>Research and technical contributions on irrigation management, water productivity and field-level agricultural practices. Add the locations, institutions and measurable results you can publicly share.</p></div></article>
+          <article class="project"><div class="project-tag">Project area 03</div><div><h3>Climate and greenhouse-gas assessment</h3><p>Contributions or interests related to agricultural greenhouse-gas measurement and climate-smart interventions. Specify your exact responsibilities and outputs before publication.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="publications">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Publications</div>
+          <h2>Research outputs and knowledge sharing.</h2>
+          <p>Use this section for peer-reviewed articles, book chapters, technical reports, conference papers and presentations.</p>
+        </div>
+        <div class="publication-note">
+          <strong>Publication list to be added.</strong><br>
+          Add each item with the full author list, year, paper title, journal or conference, volume/pages and DOI or a public link. You can also link your Google Scholar profile here once it is ready.
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div><h2>Interested in research collaboration?</h2><p>For research opportunities, academic collaboration and professional enquiries, please get in touch.</p></div>
+          <!-- Replace the email address with the address you want to publish. -->
+          <a class="btn" href="mailto:YOUR-EMAIL@example.com">Email me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Dr. Jayanta Bhattacharya. All rights reserved.</span>
+      <span>Built with HTML & CSS · Hosted with GitHub Pages</span>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
